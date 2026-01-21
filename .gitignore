@@ -1,0 +1,15 @@
+# Python
+__pycache__/
+*.pyc
+
+# Virtual environment
+venv/
+.env/
+
+# Exports
+exports/
+*.pdf
+*.png
+
+# OS
+.DS_Store

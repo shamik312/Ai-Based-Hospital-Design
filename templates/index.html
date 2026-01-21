@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>AI-Based Hospital Design – Phase 1</title>
+
+    <style>
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background-color: #f4f6f9;
+            margin: 40px;
+            color: #333;
+        }
+
+        h1, h2 {
+            color: #1f3c88;
+        }
+
+        form {
+            margin-bottom: 20px;
+        }
+
+        input[type="number"] {
+            padding: 8px;
+            width: 220px;
+            margin-right: 10px;
+        }
+
+        button {
+            padding: 8px 16px;
+            background-color: #1f3c88;
+            color: white;
+            border: none;
+            cursor: pointer;
+            font-weight: bold;
+            margin-right: 10px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+            background: white;
+        }
+
+        th, td {
+            border: 1px solid #ccc;
+            padding: 10px;
+            text-align: center;
+        }
+
+        th {
+            background-color: #e9ecef;
+        }
+
+        .card {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            margin-top: 30px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+        }
+
+        .fail { color: red; font-weight: bold; }
+        .pass { color: green; font-weight: bold; }
+        .muted { color: #555; font-size: 13px; }
+    </style>
+</head>
+
+<body>
+
+<h1>AI-Based Hospital Design – Phase 1</h1>
+
+<!-- ================= INPUT ================= -->
+<form method="POST">
+    <label><strong>Enter Patient Volume:</strong></label><br><br>
+    <input type="number" name="patient_volume" min="1" required>
+    <button type="submit">Generate Design</button>
+</form>
+
+<!-- ================= SPACE PROGRAM ================= -->
+{% if space_table %}
+<div class="card">
+    <h2>Intelligent Space Program</h2>
+
+    <table>
+        <tr>
+            <th>Room Type</th>
+            <th>Count</th>
+            <th>Unit Area (sqm)</th>
+            <th>Total Area (sqm)</th>
+            <th>Zone</th>
+            <th>Required Adjacency</th>
+        </tr>
+
+        {% for r in space_table %}
+        <tr>
+            <td>{{ r.room_type }}</td>
+            <td>{{ r.count }}</td>
+            <td>{{ r.unit_area }}</td>
+            <td>{{ r.total_area }}</td>
+            <td>{{ r.zone }}</td>
+            <td class="muted">{{ r.required_adjacency }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+</div>
+{% endif %}
+
+<!-- ================= COMPLIANCE ================= -->
+{% if compliance_report and compliance_report.FAIL %}
+<div class="card">
+    <h2>Compliance Scorecard (Grouped)</h2>
+    <ul>
+    {% for v in compliance_report.FAIL %}
+        <li class="fail">
+            ❌ <strong>[{{ v.authority }}] {{ v.rule }}</strong><br>
+            {{ v.message }}<br>
+            <span class="muted">
+                Affected Rooms ({{ v.count }}):
+                {{ v.rooms | join(", ") }}
+            </span>
+        </li>
+        <hr>
+    {% endfor %}
+    </ul>
+</div>
+{% endif %}
+
+{% if compliance_report and not compliance_report.FAIL %}
+<div class="card">
+    <h2>Compliance Scorecard</h2>
+    <p class="pass">✅ No violations found</p>
+</div>
+{% endif %}
+
+<!-- ================= EXPORT PDF ================= -->
+{% if space_table %}
+<div class="card">
+    <h2>Export Output</h2>
+
+    <!-- PDF EXPORT -->
+    <form method="POST" action="/export-pdf" style="display:inline;">
+        <input type="hidden" name="patient_volume" value="{{ patient_volume }}">
+        <button type="submit">📄 Export Report (PDF)</button>
+    </form>
+
+    <!-- 🔥 ONLY ADDITION: PNG EXPORT -->
+    <form method="POST" action="/export-diagram" style="display:inline;">
+        <input type="hidden" name="patient_volume" value="{{ patient_volume }}">
+        <button type="submit">🖼️ Download Bubble Diagram (PNG)</button>
+    </form>
+
+</div>
+{% endif %}
+
+<!-- ================= ADJACENCY BUBBLE DIAGRAM (UI ONLY) ================= -->
+{% if adjacency_edges %}
+<div class="card">
+    <h2>Adjacency Bubble Diagram (Visual)</h2>
+
+    {% set nodes = [] %}
+    {% for e in adjacency_edges %}
+        {% if e.from not in nodes %}
+            {% set _ = nodes.append(e.from) %}
+        {% endif %}
+        {% if e.to not in nodes %}
+            {% set _ = nodes.append(e.to) %}
+        {% endif %}
+    {% endfor %}
+
+    <svg width="1100" height="480" style="border:1px solid #ccc;background:#fafafa">
+
+        <!-- EDGES -->
+        {% for e in adjacency_edges %}
+            {% set i = nodes.index(e.from) %}
+            {% set j = nodes.index(e.to) %}
+
+            {% set x1 = 150 + (i % 5) * 180 %}
+            {% set y1 = 120 + (i // 5) * 160 %}
+            {% set x2 = 150 + (j % 5) * 180 %}
+            {% set y2 = 120 + (j // 5) * 160 %}
+
+            <line x1="{{ x1 }}" y1="{{ y1 }}"
+                  x2="{{ x2 }}" y2="{{ y2 }}"
+                  stroke="{{ e.color }}"
+                  stroke-width="3"
+                  {% if e.color == 'red' %}stroke-dasharray="6,4"{% endif %}/>
+        {% endfor %}
+
+        <!-- NODES -->
+        {% for node in nodes %}
+            {% set i = loop.index0 %}
+            {% set x = 150 + (i % 5) * 180 %}
+            {% set y = 120 + (i // 5) * 160 %}
+
+            <circle cx="{{ x }}" cy="{{ y }}" r="38"
+                    fill="#e3f2fd" stroke="#1f3c88" stroke-width="3"/>
+            <text x="{{ x }}" y="{{ y + 5 }}"
+                  text-anchor="middle"
+                  font-size="11"
+                  font-weight="bold">
+                {{ node }}
+            </text>
+        {% endfor %}
+    </svg>
+
+    <div class="muted" style="margin-top:25px;">
+        <strong>Legend:</strong>
+        <span class="pass">Green = Allowed adjacency</span> |
+        <span class="fail">Red dashed = Prohibited adjacency</span>
+    </div>
+</div>
+{% endif %}
+
+</body>
+</html>

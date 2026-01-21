@@ -1,0 +1,11 @@
+rule_id,source,category,zone_or_room,condition_type,condition_value,reason
+NABH-01,NABH,Zoning,Clean,PROHIBITED_ADJACENT,Dirty,Infection control requirement
+NABH-02,NABH,Zoning,Sterile,PROHIBITED_ADJACENT,Public,Maintain sterility
+NABH-03,NABH,PatientFlow,OPD,REQUIRED_ADJACENT,Waiting Area,Smooth patient flow
+NABH-04,NABH,PatientFlow,ICU,PROHIBITED_ADJACENT,Public Corridor,Restricted access control
+NABH-05,NABH,InfectionControl,Isolation Ward,REQUIRED,Separate Ventilation,Prevent cross infection
+NABH-06,NABH,InfectionControl,Dirty Utility,PROHIBITED_ADJACENT,Sterile Area,Avoid contamination
+NABH-07,NABH,Safety,Emergency,REQUIRED_ADJACENT,Nurse Station,Continuous monitoring
+NABH-08,NABH,PatientFlow,OT,PROHIBITED_ADJACENT,General Waiting,Maintain aseptic conditions
+NABH-09,NABH,Hygiene,HandWash,REQUIRED,All Clinical Areas,Infection prevention
+NABH-10,NABH,Zoning,Clean Corridor,PROHIBITED_ADJACENT,Dirty Corridor,Prevent cross movement

@@ -1,0 +1,11 @@
+rule_id,source,category,element,condition_type,condition_value,unit,reason
+NBC-01,NBC,Circulation,Corridor,MIN_WIDTH,2.4,m,Minimum corridor width for fire evacuation
+NBC-02,NBC,Circulation,Staircase,MIN_WIDTH,1.5,m,Safe movement during emergency evacuation
+NBC-03,NBC,FireSafety,Exit,MIN_COUNT,2,count,Minimum two exits required for fire safety
+NBC-04,NBC,FireSafety,TravelDistance,MAX_DISTANCE,30,m,Maximum travel distance to nearest exit
+NBC-05,NBC,FireSafety,Door,MIN_WIDTH,1.0,m,Minimum door width for patient evacuation
+NBC-06,NBC,FireSafety,FireLift,REQUIRED,True,boolean,Fire lift mandatory for buildings above specified height
+NBC-07,NBC,Accessibility,Ramp,MAX_SLOPE,1:12,ratio,Accessible ramp slope for wheelchairs
+NBC-08,NBC,Structural,FloorLoad,MIN_LOAD,5,kN/m2,Minimum live load for hospital floors
+NBC-09,NBC,Lighting,EmergencyLighting,REQUIRED,True,boolean,Emergency lighting required in corridors and exits
+NBC-10,NBC,FireSafety,FireEscape,PROHIBITED_ADJACENT,PatientRoom,None,Fire escape should not pass through patient rooms

@@ -1,0 +1,11 @@
+rule_id,source,category,room_type,condition_type,condition_value,unit,reason
+AERB-01,AERB,Radiology,MRI,PROHIBITED_ADJACENT,Lift,Vibration interference affecting imaging,
+AERB-02,AERB,Radiology,MRI,PROHIBITED_ADJACENT,Plant Room,Electromagnetic interference risk,
+AERB-03,AERB,Radiology,CT,REQUIRED_ADJACENT,Control Room,Operational and radiation monitoring requirement,
+AERB-04,AERB,Radiology,X-Ray,MIN_SHIELDING,2,mm Pb,Minimum lead shielding requirement
+AERB-05,AERB,Radiology,MRI,REQUIRED,Faraday Cage,Magnetic field containment,
+AERB-06,AERB,Radiology,CT,PROHIBITED_ADJACENT,Waiting Area,Radiation exposure risk,
+AERB-07,AERB,Radiology,Radiotherapy,REQUIRED,Maze Entry,Radiation leakage prevention,
+AERB-08,AERB,Radiology,MRI,MIN_DISTANCE,5,m,Minimum distance from public areas
+AERB-09,AERB,Radiology,X-Ray,REQUIRED,Warning Signage,Radiation hazard awareness,
+AERB-10,AERB,Radiology,MRI,PROHIBITED_ADJACENT,Electrical Substation,Magnetic interference and safety risk,
