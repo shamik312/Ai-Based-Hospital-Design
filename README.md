@@ -3,7 +3,7 @@ AI-Based Hospital Design System
 Designing hospitals is complex. It’s not just about rooms, but patient flow, safety regulations, and intelligent spatial relationships.  
 This project is an early-stage AI-assisted system that helps architects and planners make data-driven hospital layout decisions.
 
-Instead of static templates, the system dynamically generates hospital space programs, checks regulatory compliance, and visualizes room adjacencies — all based on patient volume.
+Instead of static templates, the system dynamically generates hospital space programs, checks regulatory compliance, and visualizes room adjacencies, all based on patient volume.
 
 
 
